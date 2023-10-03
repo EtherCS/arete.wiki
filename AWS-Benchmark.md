@@ -98,20 +98,20 @@ The command `fab create` creates new AWS instances; open [fabfile.py](https://gi
 def create(ctx, nodes=2):
     ...
 ```
-The parameter `nodes` determines how many instances to create in all AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=11` will create 2 execution shards in each region and 1 ordering shard in a random region:
+The parameter `nodes` determines how many instances to create in all AWS regions. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=11` will create 2 execution shards in each region and 1 ordering shard in a random region:
 ```
 $ fab create --nodes 11
 
-Creating 10 instances |██████████████████████████████| 100.0% 
+Creating 11 instances |██████████████████████████████| 100.0% 
 Waiting for all instances to boot...
-Successfully created 10 new instances
+Successfully created 11 new instances
 ```
-You can then clone the repo and install rust on the remote instances with `fab install` (may need to change the security group inbound to 0.0.0.0/0):
+You can then clone the repo and install rust on the remote instances with `fab install`. If there is a timeout error, you need to check 1) the security group inbound rules (change to all traffic and 0.0.0.0/0); or 2) wait for all AWS instances to start:
 ```
 $ fab install
 
 Installing rust and cloning the repo...
-Initialized testbed of 10 nodes
+Initialized testbed of 11 nodes
 ```
 This may take a long time as the command will first update all instances. The commands `fab stop` and `fab start` respectively stop and start the testbed without destroying it (it is good practice to stop the testbed when not in use as AWS can be quite expensive); and `fab destroy` terminates all instances and destroys the testbed. Note that, depending on the instance types, AWS instances may take up to several minutes to fully start or stop. The command `fab info` displays a nice summary of all available machines and information to manually connect to them (for debug).
 
@@ -146,21 +146,9 @@ Once you specified both `bench_params` and `node_params` as desired, run:
 $ fab remote
 ```
 
-This command first updates all machines with the latest commit of the GitHub repo and branch specified in your file `settings.json` (step 3); this ensures that benchmarks are always run with the latest version of the code. It then generates and uploads the configuration files to each machine, runs the benchmarks with the specified parameters, and downloads the logs. It finally parses the logs and prints the results into a folder called `results` (which is automatically created if it doesn't already exists). You can run `fab remote` multiple times without fearing to override previous results, the command either appends new results to a file containing existing ones or prints them in separate files. If anything goes wrong during a benchmark, you can always stop it by running `fab kill`.
-
-# Step 6. Plot the results
-
-Once you have enough results, you can aggregate and plot them:
+This command first updates all machines with the latest commit of the GitHub repo and branch specified in your file `settings.json` (step 3); this ensures that benchmarks are always run with the latest version of the code. It then generates and uploads the configuration files to each machine, runs the benchmarks with the specified parameters, and downloads the logs. It finally parses the logs and prints the results into a folder called `results` (which is automatically created if it doesn't already exist). The name of the result file (.txt) is as followed:
 ```
-$ fab plot
+bench-{ordering_shard_fault_ratio}-{execution_shard_number}-{execution_shard_size}-{liveness_threshold}
 ```
 
-This command creates a latency graph, a throughput graph, and a robustness graph in a folder called plots (which is automatically created if it doesn't already exists). You can adjust the plot parameters to filter which curves to add to the plot:
-```
-plot_params = {
-    'faults': [0],
-    'nodes': [10, 20],
-    'tx_size': 512,
-    'max_latency': [2_000, 5_000]
-}
-```
+You can run `fab remote` multiple times without fearing to override previous results, the command either appends new results to a file containing existing ones or prints them in separate files. If anything goes wrong during a benchmark, you can always stop it by running `fab kill`. Finally, remember to run `fab destroy` to terminate all instances.
