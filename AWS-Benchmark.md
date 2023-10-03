@@ -98,15 +98,15 @@ The command `fab create` creates new AWS instances; open [fabfile.py](https://gi
 def create(ctx, nodes=2):
     ...
 ```
-The parameter `nodes` determines how many instances to create in each AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=2` will create a total of 10 machines:
+The parameter `nodes` determines how many instances to create in all AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=11` will create 2 execution shards in each region and 1 ordering shard in a random region:
 ```
-$ fab create --nodes 3
+$ fab create --nodes 11
 
 Creating 10 instances |██████████████████████████████| 100.0% 
 Waiting for all instances to boot...
 Successfully created 10 new instances
 ```
-You can then clone the repo and install rust on the remote instances with `fab install`:
+You can then clone the repo and install rust on the remote instances with `fab install` (may need to change the security group inbound to 0.0.0.0/0):
 ```
 $ fab install
 
