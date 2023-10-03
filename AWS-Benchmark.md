@@ -130,11 +130,13 @@ bench_params = {
     "nodes": 10,
     "rate": [20_000, 30_000, 40_000],
     "tx_size": 512,
+    "cross_shard_ratio": 0.5,
     "duration": 300,
+    "liveness_threshold": 0.3,
     "shard_faults": 0.0,
     "shard_num": 2,
     "shard_sizes": [10, 20, 30],
-    “runs”: 5
+    “runs”: 2
 }
 ```
 Similarly to local benchmarks, the scripts will deploy as many clients as nodes and divide the input rate equally amongst each client. Each client shares an AWS instance with a node, and only submit transactions to the node with whom they share the machine.
