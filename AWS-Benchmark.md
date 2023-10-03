@@ -100,7 +100,7 @@ def create(ctx, nodes=2):
 ```
 The parameter `nodes` determines how many instances to create in each AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=2` will create a total of 10 machines:
 ```
-$ fab create
+$ fab create --nodes 3
 
 Creating 10 instances |██████████████████████████████| 100.0% 
 Waiting for all instances to boot...
