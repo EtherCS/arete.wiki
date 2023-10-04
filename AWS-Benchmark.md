@@ -95,12 +95,12 @@ $ fab --list
 The command `fab create` creates new AWS instances; open [fabfile.py](https://github.com/EtherCS/arete/blob/main/benchmark/fabfile.py) and locate the `create` task:
 ```
 @task
-def create(ctx, nodes=2):
+def create(ctx, instances=3):
     ...
 ```
-The parameter `nodes` determines how many instances to create in all AWS regions. That is, if you specified 5 AWS regions as in the example of step 3, setting `nodes=11` will create 2 execution shards in each region and 1 ordering shard in a random region:
+The parameter `instances` determines how many instances to create in each AWS region. That is, if you specified 5 AWS regions as in the example of step 3, setting `instances=2` will create 2 instances in each region:
 ```
-$ fab create --nodes 11
+$ fab create --instances 3
 
 Creating 11 instances |██████████████████████████████| 100.0% 
 Waiting for all instances to boot...
