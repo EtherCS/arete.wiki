@@ -148,7 +148,7 @@ $ fab remote
 
 This command first updates all machines with the latest commit of the GitHub repo and branch specified in your file `settings.json` (step 3); this ensures that benchmarks are always run with the latest version of the code. It then generates and uploads the configuration files to each machine, runs the benchmarks with the specified parameters, and downloads the logs. It finally parses the logs and prints the results into a folder called `results` (which is automatically created if it doesn't already exist). The name of the result file (.txt) is as followed:
 ```
-bench-{ordering_shard_fault_ratio}-{execution_shard_number}-{execution_shard_size}-{liveness_threshold}
+bench-{batch_size}-{input_rate}-{execution_shard_fault_ratio}-{execution_shard_number}-{execution_shard_size}-{liveness_threshold}
 ```
 
 You can run `fab remote` multiple times without fearing to override previous results, the command either appends new results to a file containing existing ones or prints them in separate files. If anything goes wrong during a benchmark, you can always stop it by running `fab kill`. Finally, remember to run `fab destroy` to terminate all instances.
